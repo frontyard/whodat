@@ -2,6 +2,7 @@
 /build/
 /dist/
 /AppDir/
+/i18nextract
 /tmp/
 *.AppImage
 *.deb
