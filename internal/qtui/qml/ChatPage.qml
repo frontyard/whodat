@@ -31,6 +31,22 @@ Item {
             ToolTip.delay: 400
         }
 
+        // ✕ close window — Main.onClosing turns it into hide-to-tray when
+        // that pref is on; mirrored by the header-row button when a chat is
+        // open.
+        WdIconButton {
+            circled: true
+            anchors.right: parent.right
+            anchors.top: parent.top
+            anchors.margins: 10
+            icon.source: Qt.resolvedUrl("icons/close.svg")
+            icon.color: Theme.onSecondaryContainer
+            onClicked: Window.window.close()
+            ToolTip.text: qsTr("Close")
+            ToolTip.visible: hovered
+            ToolTip.delay: 400
+        }
+
         Column {
             anchors.centerIn: parent
             spacing: 8
@@ -165,25 +181,37 @@ Item {
                     spacing: 0
 
                     WdIconButton {
+                        circled: true
                         icon.source: Qt.resolvedUrl("icons/call.svg")
-                        icon.color: Theme.onSurfaceVariant
+                        icon.color: Theme.onSecondaryContainer
                         visible: (App.chatCapsCalls !== false) && (!App.chatIsGroup || (App.chatCapsGroupCalls === true && App.showGroupCalls === true))
                         onClicked: Bridge.cmd("startCall", {jid: App.chatJID, video: false, group: App.chatIsGroup})
                     }
                     WdIconButton {
+                        circled: true
                         icon.source: Qt.resolvedUrl("icons/videocam.svg")
-                        icon.color: Theme.onSurfaceVariant
+                        icon.color: Theme.onSecondaryContainer
                         visible: (App.chatCapsVideo !== false) && (!App.chatIsGroup || (App.chatCapsGroupCalls === true && App.showGroupCalls === true))
                         onClicked: Bridge.cmd("startCall", {jid: App.chatJID, video: true, group: App.chatIsGroup})
                     }
                     WdIconButton {
                         id: chatMenuBtn
+                        circled: true
                         icon.source: Qt.resolvedUrl("icons/more_vert.svg")
-                        icon.color: Theme.onSurfaceVariant
+                        icon.color: Theme.onSecondaryContainer
                         onClicked: {
                             if (App.chatJID !== "")
                                 chatMenuLoader.open(App.chatJID, chatMenuBtn);
                         }
+                    }
+                    WdIconButton {
+                        circled: true
+                        icon.source: Qt.resolvedUrl("icons/close.svg")
+                        icon.color: Theme.onSecondaryContainer
+                        onClicked: Window.window.close()
+                        ToolTip.text: qsTr("Close")
+                        ToolTip.visible: hovered
+                        ToolTip.delay: 400
                     }
                 }
             }

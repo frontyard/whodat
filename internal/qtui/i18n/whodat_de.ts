@@ -979,6 +979,10 @@ Keine Verbindung zu WhatsApp oder Meta.</translation>
         <translation>Über WhoDat</translation>
     </message>
     <message>
+        <source>Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Search chats</source>
         <translation>Chats durchsuchen</translation>
     </message>

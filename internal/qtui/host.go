@@ -101,6 +101,12 @@ func NewHost(app *core.App) *Host {
 		_ = os.Setenv("QT_QUICK_CONTROLS_STYLE", "Material")
 	}
 	qa := qt.NewQApplication(os.Args)
+	// qt6ct's platform theme reports useHoverEffects=false, which suppresses
+	// every hover visual in Qt Quick (delegate "trails", hover washes,
+	// pointing-hand cursors) while clicks and paints still work. whodat is a
+	// desktop app — hover feedback is core UX — so force it on regardless of
+	// what the platform theme claims.
+	qt.QGuiApplication_StyleHints().SetUseHoverEffects(true)
 	qt.QCoreApplication_SetApplicationName("whodat")
 	qt.QGuiApplication_SetApplicationDisplayName("WhoDat")
 	qt.QCoreApplication_SetOrganizationName("whodat")

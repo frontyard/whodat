@@ -4,15 +4,40 @@
 
 Always rebuild and restart the app so the user sees the changes live:
 
-1. Kill the running instance (`pgrep -f 'build/whodat'`).
-2. `make` — rebuilds `./build/whodat` (CGO + Qt6 sysroot via `LD_LIBRARY_PATH`).
+1. Kill the running instance (`pgrep -x whodat | xargs -r kill`).
+2. `make` — rebuilds `./build/whodat` (CGO + Qt6 sysroot via
+   `LD_LIBRARY_PATH`).
 3. Relaunch detached:
-   `LD_LIBRARY_PATH=$PWD/.sysroot-qt/usr/lib/x86_64-linux-gnu/ nohup ./build/whodat >/dev/null 2>&1 &`
+   ```sh
+   LD_LIBRARY_PATH=$PWD/.sysroot-qt/usr/lib/x86_64-linux-gnu/ \
+       setsid nohup ./build/whodat >/tmp/whodat.log 2>&1 < /dev/null &
+   ```
+
+   - Launch with the ambient env — the user runs qt6ct on purpose (font,
+     palette, Adwaita style configured in qt6ct.conf). qt6ct reports
+     `useHoverEffects=false` which once silently killed all hover visuals;
+     the app now forces them on at startup, so qt6ct is safe to keep.
+     If hover ever looks dead, suspect the platform theme chain
+     (`QT_QPA_PLATFORMTHEME`, `QT_QPA_PLATFORMTHEME_QT6`,
+     `XDG_CURRENT_DESKTOP`) before suspecting code.
+   - `setsid` + `< /dev/null` keeps the app alive after the shell exits.
+   - `pgrep -f`/`pkill -f 'build/whodat'` self-matches the shell's own
+     cmdline — use `pgrep -x whodat` / `pkill -x whodat`, or the
+     `'[b]uild'` bracket trick in a call that never contains the bare path.
+
+## QML-only iteration
+
+`WHODAT_QML_DIR=/path/to/qml ./build/whodat` runs the current binary with
+QML files from a directory instead of the embedded copy — no rebuild needed.
+Copy `~/.cache/whodat/qml/<hash>/` (the last extraction) as a base. Note
+`QT_LOGGING_RULES=*.debug=false` is set in session env, so `console.log`
+is invisible — use `console.warn` for diagnostics.
 
 ## Verify
 
 - `go test ./...`
-- `make qmllint` — QML syntax check (pre-existing `unqualified access` warnings on `App.`/`Theme.` are normal)
+- `make qmllint` — QML syntax check (pre-existing `unqualified access`
+  warnings on `App.`/`Theme.` are normal)
 - `make lint` — gofmt + go vet
 
 ## i18n

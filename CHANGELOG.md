@@ -20,15 +20,31 @@ commits, tags vX.Y.Z, and attaches this section to the GitHub release notes.
   `malloc_trim(0)` and frees the Go heap, repeating every 10 min while
   the window stays inactive; sweeps are skipped during live calls so a
   GC pause can't jitter the media pipelines
+- A close button now sits at the top right — at the end of the chat
+  header row, and floating in the empty state so a chat doesn't have to
+  be open; it honors the close-to-tray preference like the window
+  manager button
+- Header icon buttons get a tonal disc background (the
+  `secondaryContainer` tone) so they read as buttons at rest instead of
+  floating glyphs
 
 ### Fixed
 
-- The Fedora rpm no longer drags in ~95 MiB of KDE Frameworks packages
-  (`kf6-*`, `breeze-icon-theme`) — `qt6ct` was dropped from the
-  recommended packages because Fedora links it against KIconThemes, and
-  it only activates via `QT_QPA_PLATFORMTHEME=qt6ct` anyway; on Fedora
-  ≥ 44 desktop theming comes built into `qt6-qtbase-gui` (install
-  `qt6ct` by hand if you use it)
+- All hover visuals ("trail" on contacts, menus, buttons) disappeared
+  under `QT_QPA_PLATFORMTHEME=qt6ct` — qt6ct reports
+  `useHoverEffects=false`, which Qt Quick honors globally; the app now
+  forces hover effects on at startup since they're core UX on a desktop
+  chat app
+- The Arch package now requires `gst-plugins-base` — it ships the
+  actual pipeline elements (`audioconvert`, `opusdec`, `decodebin`,
+  `appsrc`) calls and media playback need; `base-libs` alone left them
+  missing on minimal installs
+- `qt6ct` was dropped from the recommended packages everywhere — it only
+  activates via `QT_QPA_PLATFORMTHEME=qt6ct` anyway, and on Fedora it
+  also drags in ~95 MiB of KDE Frameworks packages (`kf6-*`,
+  `breeze-icon-theme`) via its KIconThemes linkage; on Fedora ≥ 44
+  desktop theming comes built into `qt6-qtbase-gui` (install `qt6ct` by
+  hand if you use it)
 
 ## [0.5.1] - 2026-11-22
 

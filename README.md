@@ -97,19 +97,20 @@ still used for calls (see below).
 | Qt6 SVG | `libqt6svg6` | `qt6-qtsvg` | `qt6-svg` |
 | QML modules | `qml6-module-qtqml qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-templates qml6-module-qtquick-layouts qml6-module-qtquick-dialogs qml6-module-qtquick-effects qml6-module-qtmultimedia` | bundled in `qt6-qtdeclarative`/`qt6-qtmultimedia` | bundled in `qt6-declarative`/`qt6-multimedia` |
 | Wayland (recommended) | `libqt6waylandclient6 qt6-wayland` | `qt6-qtwayland` | `qt6-wayland` |
-| GStreamer core (calls) | `libgstreamer1.0-0 libgstreamer-plugins-base1.0-0` | `gstreamer1 gstreamer1-plugins-base` | `gstreamer gst-plugins-base-libs` |
+| GStreamer core (calls) | `libgstreamer1.0-0 libgstreamer-plugins-base1.0-0` | `gstreamer1 gstreamer1-plugins-base` | `gstreamer gst-plugins-base` |
 | Call/media plugins (recommended) | `gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav gstreamer1.0-pipewire` | `gstreamer1-plugins-good gstreamer1-plugins-bad-free gstreamer1-plugins-ugly-free gstreamer1-libav pipewire-gstreamer` | `gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav gst-plugin-pipewire` |
-| Theme integration (recommended) | `qt6ct adwaita-qt6 qt6-gtk-platformtheme` | `adwaita-qt6` | `qt6ct adwaita-qt6` |
+| Theme integration (recommended) | `adwaita-qt6 qt6-gtk-platformtheme` | `adwaita-qt6` | `adwaita-qt6` |
 
 Without the theme-integration packages Qt falls back to its default font
-and widget style; `qt6ct`/`adwaita-qt6` pick up qt6ct.conf styling and
-`qt6-gtk-platformtheme` mirrors GTK settings on GNOME (deb/rpm only — the
+and widget style; `adwaita-qt6` picks up the Adwaita widget style and
+`qt6-gtk-platformtheme` mirrors GTK settings on GNOME (deb only — the
 AppImage ships qt6ct + adwaita and skips the GTK plugin on purpose).
-The rpm deliberately omits `qt6ct`: Fedora links it against KIconThemes,
-which drags in ~95 MiB of kf6-\*/breeze packages, and it only activates
-via `QT_QPA_PLATFORMTHEME=qt6ct` anyway — install it by hand if you use
-it. On Fedora ≥ 44 desktop theming comes built into `qt6-qtbase-gui`
-(qgnomeplatform/adwaita-qt6 were merged into it).
+`qt6ct` is deliberately omitted everywhere: it only activates via
+`QT_QPA_PLATFORMTHEME=qt6ct` (so a recommends installs it for nobody —
+install it by hand if you use it), and on Fedora it drags in ~95 MiB of
+kf6-\*/breeze via KIconThemes linkage. On Fedora ≥ 44 desktop theming
+comes built into `qt6-qtbase-gui` (qgnomeplatform/adwaita-qt6 were
+merged into it).
 
 ### Build from source
 

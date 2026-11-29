@@ -978,6 +978,10 @@ Not affiliated with WhatsApp or Meta.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Search chats</source>
         <translation type="unfinished"></translation>
     </message>

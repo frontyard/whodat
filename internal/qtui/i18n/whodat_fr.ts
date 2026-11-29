@@ -979,6 +979,10 @@ Non affiliée à WhatsApp ni à Meta.</translation>
         <translation>À propos de WhoDat</translation>
     </message>
     <message>
+        <source>Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Search chats</source>
         <translation>Rechercher des discussions</translation>
     </message>

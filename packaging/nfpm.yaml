@@ -48,7 +48,6 @@ overrides:
       - libgstreamer-plugins-base1.0-0
     recommends:
       - qt6-wayland
-      - qt6ct
       - adwaita-qt6
       - qt6-gtk-platformtheme
       - gstreamer1.0-plugins-good
@@ -65,8 +64,9 @@ overrides:
       - qt6-qtsvg
       - gstreamer1
       - gstreamer1-plugins-base
-    # no qt6ct: Fedora links it against KF6 (~95 MiB of kf6-*/breeze deps)
-    # and it only activates via QT_QPA_PLATFORMTHEME=qt6ct anyway.
+    # no qt6ct anywhere: it only activates via QT_QPA_PLATFORMTHEME=qt6ct
+    # (so a recommends installs it for nobody), and on Fedora it drags in
+    # ~95 MiB of kf6-*/breeze via KIconThemes linkage.
     recommends:
       - qt6-qtwayland
       - adwaita-qt6
@@ -82,11 +82,10 @@ overrides:
       - qt6-multimedia
       - qt6-svg
       - gstreamer
-      - gst-plugins-base-libs
+      - gst-plugins-base
     # nfpm maps recommends+suggests to pacman optdepends for archlinux.
     recommends:
       - qt6-wayland
-      - qt6ct
       - adwaita-qt6
       - gst-plugins-good
       - gst-plugins-bad
