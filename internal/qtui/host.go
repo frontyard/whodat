@@ -46,6 +46,7 @@ type Host struct {
 	qrSeq       atomic.Int64
 	toastSeq    atomic.Int64
 	showSeq     atomic.Int64
+	idleSeq     atomic.Int64
 	subBase     string          // chat subtitle fallback (phone/"Group") for presence reset
 	typSeq      int             // typing-indicator epoch — bumps on every change so stale expiry timers can't clear newer state (Qt thread only)
 	typSender   store.PeerID    // sender whose name the typing label shows ("" in DMs / when idle)

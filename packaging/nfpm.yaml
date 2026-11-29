@@ -65,9 +65,10 @@ overrides:
       - qt6-qtsvg
       - gstreamer1
       - gstreamer1-plugins-base
+    # no qt6ct: Fedora links it against KF6 (~95 MiB of kf6-*/breeze deps)
+    # and it only activates via QT_QPA_PLATFORMTHEME=qt6ct anyway.
     recommends:
       - qt6-qtwayland
-      - qt6ct
       - adwaita-qt6
       - gstreamer1-plugins-good
       - gstreamer1-plugins-bad-free

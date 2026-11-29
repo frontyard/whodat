@@ -12,11 +12,49 @@ commits, tags vX.Y.Z, and attaches this section to the GitHub release notes.
 
 ## [Unreleased]
 
+### Added
+
+- The app now returns memory to the OS while it sits inactive — 90 s
+  after the window loses focus (hidden to tray or just unfocused) it
+  trims the QML component cache, collects JS garbage, calls
+  `malloc_trim(0)` and frees the Go heap, repeating every 10 min while
+  the window stays inactive; sweeps are skipped during live calls so a
+  GC pause can't jitter the media pipelines
+
+### Fixed
+
+- The Fedora rpm no longer drags in ~95 MiB of KDE Frameworks packages
+  (`kf6-*`, `breeze-icon-theme`) — `qt6ct` was dropped from the
+  recommended packages because Fedora links it against KIconThemes, and
+  it only activates via `QT_QPA_PLATFORMTHEME=qt6ct` anyway; on Fedora
+  ≥ 44 desktop theming comes built into `qt6-qtbase-gui` (install
+  `qt6ct` by hand if you use it)
+
 ## [0.5.1] - 2026-11-22
+
+### Fixed
+
+- `make i18n` no longer corrupts non-ASCII strings — the extractor
+  parsed `\uXXXX` escapes as 32-bit values, mangling characters in the
+  generated catalogs
 
 ## [0.5.0] - 2026-11-18
 
+### Fixed
+
+- The .deb is accepted by dpkg again — the packaging declared
+  Installed-Size on top of the field nfpm already emits, and the
+  duplicate made dpkg reject the package
+
 ## [0.4.0] - 2026-11-17
+
+### Added
+
+- Interface translations — a Language picker in Settings lists the
+  system default plus every shipped translation (English is an
+  explicit option too), shows the language actually in effect, and
+  applies on restart; Go-side strings (toasts, tray menu, errors) now
+  go through the same catalog as QML strings
 
 ## [0.3.0] - 2026-11-16
 
@@ -27,6 +65,13 @@ commits, tags vX.Y.Z, and attaches this section to the GitHub release notes.
   full context menu — instead of only the react button, in both
   bubble and flat chat styles; the pill floats beside the bubble and
   clamps to the window edge when the gutter is too narrow
+- The sidebar collapses to give the chat more room — it folds itself
+  below a 700px window and springs back when widened, while the
+  hamburger toggle collapses/expands it manually at any size and a
+  manual collapse survives resizes; minimum window width drops from
+  720 to 500px
+- Context menus and popups share one styled base (WdPopup/WdMenu)
+  instead of per-site ad-hoc styling
 
 ## [0.2.1] - 2026-11-15
 

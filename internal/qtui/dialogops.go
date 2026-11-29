@@ -699,6 +699,6 @@ func (h *Host) opWindowActive(_ *Host, args json.RawMessage) (any, error) {
 	if err := json.Unmarshal(args, &a); err != nil {
 		return nil, err
 	}
-	mt(func() { h.setState("windowActive", a.Active) })
+	mt(func() { h.onWindowActive(a.Active) })
 	return map[string]any{}, nil
 }
