@@ -24,9 +24,16 @@ commits, tags vX.Y.Z, and attaches this section to the GitHub release notes.
   header row, and floating in the empty state so a chat doesn't have to
   be open; it honors the close-to-tray preference like the window
   manager button
-- Header icon buttons get a tonal disc background (the
-  `secondaryContainer` tone) so they read as buttons at rest instead of
-  floating glyphs
+- Header icon buttons are flat glyphs; the `secondaryContainer` tonal
+  disc is reserved for the close buttons, matching the standard header
+  button style
+
+### Changed
+
+- The application ID moved from `io.github.frontyard.whodat` to
+  `co.frontyard.whodat` (desktop file, AppStream id, `StartupWMClass`,
+  icon name); launcher pins and compositor window rules matching the
+  old id need re-pinning/updating
 
 ### Fixed
 

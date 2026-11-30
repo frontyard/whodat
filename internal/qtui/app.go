@@ -15,7 +15,7 @@ import (
 	_ "github.com/frontyard/whodat/internal/wa" // register the WhatsApp backend
 )
 
-const appID = "io.github.frontyard.whodat"
+const appID = "co.frontyard.whodat"
 
 // version is injected by the build.
 var version = "dev"

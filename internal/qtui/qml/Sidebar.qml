@@ -62,9 +62,8 @@ Item {
 
                 // ‹ collapse sidebar
                 WdIconButton {
-                    circled: true
                     icon.source: Qt.resolvedUrl("icons/arrow_back.svg")
-                    icon.color: Theme.onSecondaryContainer
+                    icon.color: Theme.onSurfaceVariant
                     onClicked: side.collapseRequested()
                     ToolTip.text: qsTr("Hide sidebar")
                     ToolTip.visible: hovered
@@ -82,9 +81,8 @@ Item {
 
                 // + new chat/group
                 WdIconButton {
-                    circled: true
                     icon.source: Qt.resolvedUrl("icons/add.svg")
-                    icon.color: Theme.onSecondaryContainer
+                    icon.color: Theme.onSurfaceVariant
                     onClicked: newMenu.popup()
                     WdMenu {
                         id: newMenu
@@ -95,9 +93,8 @@ Item {
 
                 // ⋮ app menu
                 WdIconButton {
-                    circled: true
                     icon.source: Qt.resolvedUrl("icons/more_vert.svg")
-                    icon.color: Theme.onSecondaryContainer
+                    icon.color: Theme.onSurfaceVariant
                     onClicked: appMenu.popup()
                     WdMenu {
                         id: appMenu

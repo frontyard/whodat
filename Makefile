@@ -12,7 +12,7 @@
 #   make clean
 
 APP       := whodat
-APPID     := io.github.frontyard.whodat
+APPID     := co.frontyard.whodat
 VERSION   ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 GOFLAGS   := -trimpath
 LDFLAGS   := -X main.version=$(VERSION) -s -w

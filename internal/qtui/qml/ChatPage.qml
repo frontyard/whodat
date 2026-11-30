@@ -181,24 +181,21 @@ Item {
                     spacing: 0
 
                     WdIconButton {
-                        circled: true
                         icon.source: Qt.resolvedUrl("icons/call.svg")
-                        icon.color: Theme.onSecondaryContainer
+                        icon.color: Theme.onSurfaceVariant
                         visible: (App.chatCapsCalls !== false) && (!App.chatIsGroup || (App.chatCapsGroupCalls === true && App.showGroupCalls === true))
                         onClicked: Bridge.cmd("startCall", {jid: App.chatJID, video: false, group: App.chatIsGroup})
                     }
                     WdIconButton {
-                        circled: true
                         icon.source: Qt.resolvedUrl("icons/videocam.svg")
-                        icon.color: Theme.onSecondaryContainer
+                        icon.color: Theme.onSurfaceVariant
                         visible: (App.chatCapsVideo !== false) && (!App.chatIsGroup || (App.chatCapsGroupCalls === true && App.showGroupCalls === true))
                         onClicked: Bridge.cmd("startCall", {jid: App.chatJID, video: true, group: App.chatIsGroup})
                     }
                     WdIconButton {
                         id: chatMenuBtn
-                        circled: true
                         icon.source: Qt.resolvedUrl("icons/more_vert.svg")
-                        icon.color: Theme.onSecondaryContainer
+                        icon.color: Theme.onSurfaceVariant
                         onClicked: {
                             if (App.chatJID !== "")
                                 chatMenuLoader.open(App.chatJID, chatMenuBtn);

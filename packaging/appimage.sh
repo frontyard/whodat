@@ -23,21 +23,21 @@ mkdir -p "$APPDIR/usr/bin" "$APPDIR/usr/share/applications" \
          "$APPDIR/usr/share/doc/whodat"
 
 cp "$BIN" "$APPDIR/usr/bin/whodat"
-cp data/io.github.frontyard.whodat.desktop "$APPDIR/usr/share/applications/"
-cp "$ICON" "$APPDIR/usr/share/icons/hicolor/scalable/apps/io.github.frontyard.whodat.svg"
+cp data/co.frontyard.whodat.desktop "$APPDIR/usr/share/applications/"
+cp "$ICON" "$APPDIR/usr/share/icons/hicolor/scalable/apps/co.frontyard.whodat.svg"
 cp NOTICE "$APPDIR/usr/share/doc/whodat/"
-if [ -f data/io.github.frontyard.whodat.metainfo.xml ]; then
+if [ -f data/co.frontyard.whodat.metainfo.xml ]; then
 	mkdir -p "$APPDIR/usr/share/metainfo"
-	cp data/io.github.frontyard.whodat.metainfo.xml "$APPDIR/usr/share/metainfo/"
+	cp data/co.frontyard.whodat.metainfo.xml "$APPDIR/usr/share/metainfo/"
 fi
 
 # AppDir roots want the desktop file + icon at top level too.
-cp data/io.github.frontyard.whodat.desktop "$APPDIR/"
-cp "$ICON" "$APPDIR/io.github.frontyard.whodat.svg"
+cp data/co.frontyard.whodat.desktop "$APPDIR/"
+cp "$ICON" "$APPDIR/co.frontyard.whodat.svg"
 
 # appimagetool requires a PNG or XPM top-level icon to build .DirIcon —
 # render one from the SVG when a converter is available.
-PNG="$APPDIR/io.github.frontyard.whodat.png"
+PNG="$APPDIR/co.frontyard.whodat.png"
 if command -v rsvg-convert >/dev/null 2>&1; then
 	rsvg-convert -w 256 -h 256 "$ICON" -o "$PNG"
 elif command -v magick >/dev/null 2>&1; then
@@ -93,8 +93,8 @@ if command -v linuxdeploy >/dev/null 2>&1; then
 	linuxdeploy \
 		--appdir "$APPDIR" \
 		--executable "$APPDIR/usr/bin/whodat" \
-		--desktop-file "$APPDIR/usr/share/applications/io.github.frontyard.whodat.desktop" \
-		--icon-file "$APPDIR/usr/share/icons/hicolor/scalable/apps/io.github.frontyard.whodat.svg" \
+		--desktop-file "$APPDIR/usr/share/applications/co.frontyard.whodat.desktop" \
+		--icon-file "$APPDIR/usr/share/icons/hicolor/scalable/apps/co.frontyard.whodat.svg" \
 		"${qt_plugin[@]}" \
 		${LINUXDEPLOY_OUTPUT_APPIMAGE:+--output appimage}
 	# linuxdeploy resolves deps only for files it deploys itself — pull in

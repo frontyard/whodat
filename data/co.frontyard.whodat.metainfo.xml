@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.frontyard.whodat</id>
+  <id>co.frontyard.whodat</id>
   <name>WhoDat</name>
   <summary>Unofficial WhatsApp messaging app for Linux</summary>
   <metadata_license>CC0-1.0</metadata_license>
@@ -12,7 +12,7 @@
       media, voice messages, polls, calls, and desktop notifications.
     </p>
   </description>
-  <launchable type="desktop-id">io.github.frontyard.whodat.desktop</launchable>
+  <launchable type="desktop-id">co.frontyard.whodat.desktop</launchable>
   <url type="homepage">https://github.com/frontyard/whodat</url>
   <categories>
     <category>Network</category>

@@ -11,7 +11,7 @@ Type=Application
 Name=WhoDat
 Comment=Unofficial WhatsApp messaging app for Linux
 Exec=whodat
-Icon=io.github.frontyard.whodat
+Icon=co.frontyard.whodat
 Terminal=false
 X-GNOME-Autostart-enabled=true
 `

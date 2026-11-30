@@ -98,12 +98,12 @@ contents:
     dst: /usr/bin/whodat
     file_info:
       mode: 0755
-  - src: ./data/io.github.frontyard.whodat.desktop
-    dst: /usr/share/applications/io.github.frontyard.whodat.desktop
+  - src: ./data/co.frontyard.whodat.desktop
+    dst: /usr/share/applications/co.frontyard.whodat.desktop
   - src: ./internal/core/icon.svg
-    dst: /usr/share/icons/hicolor/scalable/apps/io.github.frontyard.whodat.svg
-  - src: ./data/io.github.frontyard.whodat.metainfo.xml
-    dst: /usr/share/metainfo/io.github.frontyard.whodat.metainfo.xml
+    dst: /usr/share/icons/hicolor/scalable/apps/co.frontyard.whodat.svg
+  - src: ./data/co.frontyard.whodat.metainfo.xml
+    dst: /usr/share/metainfo/co.frontyard.whodat.metainfo.xml
   - src: ./NOTICE
     dst: /usr/share/doc/whodat/NOTICE
 
