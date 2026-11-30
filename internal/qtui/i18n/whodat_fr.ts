@@ -606,6 +606,10 @@ Non affiliée à WhatsApp ni à Meta.</translation>
         <translation>Échec de la réaction : %1</translation>
     </message>
     <message>
+        <source>More emoji</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Forwarded from %1</source>
         <translation>Transféré de %1</translation>
     </message>
@@ -715,6 +719,10 @@ Non affiliée à WhatsApp ni à Meta.</translation>
     <message>
         <source>Reaction failed: %1</source>
         <translation>Échec de la réaction : %1</translation>
+    </message>
+    <message>
+        <source>More emoji</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>You</source>

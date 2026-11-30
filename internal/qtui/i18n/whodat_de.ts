@@ -606,6 +606,10 @@ Keine Verbindung zu WhatsApp oder Meta.</translation>
         <translation>Reaktion fehlgeschlagen: %1</translation>
     </message>
     <message>
+        <source>More emoji</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Forwarded from %1</source>
         <translation>Weitergeleitet von %1</translation>
     </message>
@@ -715,6 +719,10 @@ Keine Verbindung zu WhatsApp oder Meta.</translation>
     <message>
         <source>Reaction failed: %1</source>
         <translation>Reaktion fehlgeschlagen: %1</translation>
+    </message>
+    <message>
+        <source>More emoji</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>You</source>

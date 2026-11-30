@@ -165,20 +165,47 @@ Item {
             WdPopup {
                 id: reactPop
                 padding: 4
-                y: -implicitHeight - 6
-                // Outgoing bubbles sit at the right window edge — anchor the
-                // popup's right edge to the bubble's so it can't clip off.
-                x: root.fromMe ? parent.width - implicitWidth : 0
+                // same chrome as the actions pill it stacks under: stadium
+                // shape, elevated fill, hairline outline.
+                background: Rectangle {
+                    radius: height / 2
+                    color: Theme.surfaceContainerHigh
+                    border.color: Theme.outlineVariant
+                    border.width: 1
+                }
+                // stacked just below the hover pill that spawned it — the
+                // strip's near edge aligns to the pill's near edge so the two
+                // read as one unit. Bottom-clamped to the transcript view so
+                // low rows can't push it off screen.
+                y: Math.min(root.ListView.view
+                            ? root.ListView.view.mapToItem(parent, 0, root.ListView.view.height).y - implicitHeight - 4
+                            : hoverBar.y + hoverBar.height + 6,
+                            hoverBar.y + hoverBar.height + 6)
+                // Material's shrink-fade exit would leave this strip visible
+                // while the emoji picker opens on + — close instantly.
+                exit: Transition {}
+                // For narrow incoming bubbles the pill-aligned edge can push
+                // the strip past the window's left edge — clamp it (bubble's
+                // x offset within the row is hoverBar.bx).
+                x: root.fromMe ? hoverBar.x
+                               : Math.max(4 - hoverBar.bx,
+                                          hoverBar.x + hoverBar.width - implicitWidth)
                 Row {
                     spacing: 2
                     Repeater {
                         model: ["👍", "❤️", "😂", "😮", "😢", "🙏"]
-                        WdItemDelegate {
+                        // same control as the hover pill: 40px flat cell with
+                        // a circular hover overlay; a Label contentItem
+                        // because the glyph is text, not an SVG.
+                        WdIconButton {
                             required property string modelData
-                            width: 38; height: 38
+                            padding: 0
                             contentItem: Label {
                                 text: modelData
-                                font.pixelSize: 22
+                                // emoji ink runs ~1.4x the em height (18px →
+                                // ~25px ink) — 16px lands ~22px of ink, the
+                                // same visual weight as a 24px outline icon.
+                                font.pixelSize: 16
                                 horizontalAlignment: Text.AlignHCenter
                                 verticalAlignment: Text.AlignVCenter
                             }
@@ -191,6 +218,50 @@ Item {
                             }
                         }
                     }
+                    // trailing + — the full emoji search for anything past
+                    // the quick six
+                    WdIconButton {
+                        icon.source: Qt.resolvedUrl("icons/add.svg")
+                        icon.color: Theme.onSurfaceVariant
+                        ToolTip.text: qsTr("More emoji")
+                        ToolTip.visible: hovered
+                        ToolTip.delay: 400
+                        onClicked: {
+                            reactPop.close();
+                            Qt.callLater(emojiPop.open);
+                        }
+                    }
+                }
+            }
+
+            // full emoji search — opens on the quick pop's trailing +.
+            EmojiPicker {
+                id: emojiPop
+                parent: root
+                // opens below the hover pill like the quick strip; flips
+                // above the pill when the space below can't fit it, and
+                // clamps inside the transcript view either way. x anchors
+                // the near edge to the pill (mapped from bubble into root
+                // space). (width/height, not implicit* — the picker's
+                // implicit size derives from content, not its 430x360 size.)
+                y: {
+                    var lv = root.ListView.view;
+                    var top = lv ? lv.mapToItem(root, 0, 0).y + 4 : -emojiPop.height;
+                    var bot = lv ? lv.mapToItem(root, 0, lv.height).y - 4 : root.height;
+                    var below = bubble.mapToItem(root, 0, hoverBar.y + hoverBar.height).y + 6;
+                    var above = bubble.mapToItem(root, 0, hoverBar.y).y - emojiPop.height - 6;
+                    if (below + emojiPop.height <= bot) return below;
+                    if (above >= top) return above;
+                    return Math.max(top, Math.min(bot - emojiPop.height, below));
+                }
+                x: Math.max(0, Math.min(root.fromMe ? bubble.mapToItem(root, hoverBar.x, 0).x
+                                                    : bubble.mapToItem(root, hoverBar.x + hoverBar.width, 0).x - emojiPop.width,
+                                        root.width - emojiPop.width))
+                onPicked: (e) => {
+                    root.reactBurst(e);
+                    Bridge.cmd("sendReaction", {jid: App.chatJID, msgId: root.msgId, emoji: e}, function(ok, d, err) {
+                        if (!ok) Bridge.cmd("notify", {msg: qsTr("Reaction failed: %1").arg(err)});
+                    });
                 }
             }
 
@@ -527,7 +598,8 @@ Item {
                    ? Math.max(-width - 6, 4 - bx)
                    : Math.min(parent.width + 6, root.width - bx - width - 4)
                 visible: opacity > 0
-                opacity: (rowHover.hovered || reactPop.opened) ? 1 : 0
+                opacity: (rowHover.hovered || reactPop.opened || bubbleMenu.visible)
+                         && !emojiPop.opened ? 1 : 0
                 scale: opacity > 0 ? 1 : 0.6
                 Behavior on opacity { NumberAnimation { duration: 130 } }
                 Behavior on scale { NumberAnimation { duration: 140; easing.type: Easing.OutBack; easing.overshoot: 3 } }

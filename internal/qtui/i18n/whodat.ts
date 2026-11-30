@@ -605,6 +605,10 @@ Not affiliated with WhatsApp or Meta.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>More emoji</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Forwarded from %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -713,6 +717,10 @@ Not affiliated with WhatsApp or Meta.</source>
     </message>
     <message>
         <source>Reaction failed: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>More emoji</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

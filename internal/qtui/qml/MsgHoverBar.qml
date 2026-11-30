@@ -21,8 +21,8 @@ Rectangle {
     property bool canEdit: false
 
     implicitWidth: pillRow.implicitWidth + 10
-    implicitHeight: 34
-    radius: 17
+    implicitHeight: pillRow.implicitHeight + 6
+    radius: height / 2
     color: Theme.surfaceContainerHigh
     border.color: Theme.outlineVariant
     border.width: 1
@@ -40,29 +40,18 @@ Rectangle {
                 { act: "edit",    icon: "edit",                tip: qsTr("Edit") },
                 { act: "more",    icon: "more_vert",           tip: qsTr("More") }
             ]
-            delegate: Item {
+            // same control as the sidebar header: 40px flat cell, 24px
+            // glyph, circular hover overlay — collapses when gated off.
+            delegate: WdIconButton {
                 required property var modelData
                 visible: bar.gate(modelData.act)
-                width: visible ? 30 : 0
-                height: 30
-
-                Rectangle {
-                    anchors.fill: parent
-                    radius: 15
-                    color: Qt.rgba(Theme.onSurface.r, Theme.onSurface.g, Theme.onSurface.b,
-                                   btnHover.hovered ? 0.10 : 0)
-                }
-                WdIcon {
-                    anchors.centerIn: parent
-                    source: Qt.resolvedUrl("icons/" + modelData.icon + ".svg")
-                    color: Theme.onSurfaceVariant
-                    iconSize: 17
-                }
-                TapHandler { onTapped: bar.dispatch(modelData.act) }
-                HoverHandler { id: btnHover; cursorShape: Qt.PointingHandCursor }
-
+                width: visible ? implicitWidth : 0
+                icon.source: Qt.resolvedUrl("icons/" + modelData.icon + ".svg")
+                icon.color: Theme.onSurfaceVariant
                 ToolTip.text: modelData.tip
-                ToolTip.visible: btnHover.hovered
+                ToolTip.visible: hovered
+                ToolTip.delay: 400
+                onClicked: bar.dispatch(modelData.act)
             }
         }
     }
