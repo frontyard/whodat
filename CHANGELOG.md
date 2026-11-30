@@ -12,6 +12,8 @@ commits, tags vX.Y.Z, and attaches this section to the GitHub release notes.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-11-29
+
 ### Added
 
 - The app now returns memory to the OS while it sits inactive — 90 s
