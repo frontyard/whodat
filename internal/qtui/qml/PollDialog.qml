@@ -90,10 +90,9 @@ Dialog {
                     Layout.leftMargin: 8
                     onTextChanged: optModel.setProperty(index, "text", text)
                 }
-                WdRoundButton {
+                WdIconButton {
                     icon.source: Qt.resolvedUrl("icons/close.svg")
                     icon.color: Theme.onSurfaceVariant
-                    flat: true
                     enabled: optModel.count > 2
                     onClicked: optModel.remove(index)
                 }

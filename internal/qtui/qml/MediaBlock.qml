@@ -194,10 +194,9 @@ Item {
             Layout.fillWidth: true
             spacing: 8
 
-                WdRoundButton {
+                WdIconButton {
                 icon.source: Qt.resolvedUrl(player.playbackState === MediaPlayer.PlayingState ? "icons/pause.svg" : "icons/play_arrow.svg")
                 icon.color: blk.fg
-                flat: true
                 onClicked: {
                     if (blk.localPath === "") { blk.fetch(); return; }
                     if (player.playbackState === MediaPlayer.PlayingState) player.pause();
@@ -292,10 +291,9 @@ Item {
                 }
             }
 
-            WdRoundButton {
+            WdIconButton {
                 icon.source: Qt.resolvedUrl("icons/download.svg")
                 icon.color: blk.fg
-                flat: true
                 enabled: !blk.fetching
                 onClicked: {
                     if (blk.localPath !== "")

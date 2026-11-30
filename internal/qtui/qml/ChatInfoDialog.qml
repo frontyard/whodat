@@ -94,11 +94,10 @@ Dialog {
                             Layout.fillWidth: true
                         }
                     }
-                    WdRoundButton {
+                    WdIconButton {
                         visible: dlg.info.isGroup === true && dlg.weAdmin && !dlg.info.left
                         icon.source: Qt.resolvedUrl("icons/edit.svg")
                         icon.color: Theme.onSurfaceVariant
-                        flat: true
                         onClicked: renameDlg.open()
                     }
                 }

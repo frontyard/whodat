@@ -215,7 +215,18 @@ Item {
         Rectangle {
             Layout.fillWidth: true
             implicitHeight: inputRow.implicitHeight + 12
+            radius: Theme.radius
             color: Theme.surfaceContainerLow
+
+            // Rounded only on the bottom corners (chat panel edge) — this
+            // fill squares the top corners back off.
+            Rectangle {
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: parent.top
+                height: parent.radius
+                color: parent.color
+            }
 
             RowLayout {
                 id: inputRow

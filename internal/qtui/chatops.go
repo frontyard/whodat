@@ -23,6 +23,7 @@ func (h *Host) registerChatOps() {
 	h.ops["chatMenu"] = h.opChatMenu
 	h.ops["chatAction"] = h.opChatAction
 	h.ops["jumpTo"] = h.opJumpTo
+	h.ops["searchInChat"] = h.opSearchInChat
 	h.ops["markRead"] = h.opMarkRead
 	h.ops["sendMessage"] = h.opSendMessage
 	h.ops["sendTyping"] = h.opSendTyping
@@ -341,6 +342,32 @@ func (h *Host) opChatAction(_ *Host, args json.RawMessage) (any, error) {
 	}
 	h.app.RunChatAction(c, a.ID)
 	return map[string]any{}, nil
+}
+
+// opSearchInChat returns ids of messages matching a text fragment, newest
+// first — the UI then navigates them with jumpTo. Capped so a single-letter
+// query can't drag the whole history into memory.
+// args: {jid, text} → {ids:[..]}
+func (h *Host) opSearchInChat(_ *Host, args json.RawMessage) (any, error) {
+	var a struct {
+		JID  store.PeerID `json:"jid"`
+		Text string       `json:"text"`
+	}
+	if err := json.Unmarshal(args, &a); err != nil {
+		return nil, err
+	}
+	var ids []string
+	if a.Text != "" {
+		var err error
+		ids, err = h.app.DB.SearchMessageIDs(context.Background(), a.JID, a.Text, 500)
+		if err != nil {
+			return nil, err
+		}
+	}
+	if ids == nil {
+		ids = []string{}
+	}
+	return map[string]any{"ids": ids}, nil
 }
 
 // opJumpTo pages history until the message is loaded and returns its index.

@@ -609,6 +609,34 @@ func (d *DB) HasRealMessages(ctx context.Context, chatJID PeerID) bool {
 	return err == nil && n != 0
 }
 
+// SearchMessageIDs returns ids of messages whose text matches the fragment,
+// newest first — the in-chat search navigates these via jumpTo. Revoked and
+// expired rows are skipped; LIKE follows the same loose semantics as the
+// sidebar contact search (no wildcard escaping).
+func (d *DB) SearchMessageIDs(ctx context.Context, chatJID PeerID, q string, limit int) ([]string, error) {
+	clause, args := d.colIN(ctx, "chat_jid", chatJID)
+	now := time.Now().Unix()
+	args = append(args, "%"+q+"%", now, limit)
+	rows, err := d.sql.QueryContext(ctx, `
+SELECT id FROM messages WHERE `+clause+`
+AND text LIKE ? AND revoked=0
+AND (expires_at IS NULL OR expires_at>?)
+ORDER BY ts DESC, rowid DESC LIMIT ?`, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []string
+	for rows.Next() {
+		var id string
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		out = append(out, id)
+	}
+	return out, rows.Err()
+}
+
 // StarredMessages returns a chat's starred messages, oldest first.
 func (d *DB) StarredMessages(ctx context.Context, chatJID PeerID) ([]*Message, error) {
 	clause, args := d.colIN(ctx, "chat_jid", chatJID)

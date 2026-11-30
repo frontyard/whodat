@@ -9,18 +9,20 @@ import QtQuick.Controls.Material
 WdRoundButton {
     id: btn
     flat: true
-    icon.width: 24
-    icon.height: 24
-    // circled buttons take the prominent 48px footprint
-    // (Style.minimumTouchTargetSize); flat buttons stay on the 40px rung.
-    implicitWidth: circled ? 48 : 40
-    implicitHeight: circled ? 48 : 40
+    // The default rung is 40px with a 24px glyph; circled (secondaryContainer
+    // disc) is 42px with a 20px glyph; compact is the in-field 34px rung for
+    // clear-search buttons — also a 20px glyph.
+    icon.width: circled || compact ? 20 : 24
+    icon.height: circled || compact ? 20 : 24
+    implicitWidth: compact ? 34 : circled ? 42 : 40
+    implicitHeight: compact ? 34 : circled ? 42 : 40
 
     // circled paints the button face itself as a secondaryContainer disc —
     // the Dux "tonal" variant; pair it with onSecondaryContainer icon.color.
     // The stock background paints its hover/focus overlays across the whole
     // button, so the background is rebuilt here with the same overlays.
     property bool circled: false
+    property bool compact: false
     background: Item {
         Rectangle {
             anchors.fill: parent

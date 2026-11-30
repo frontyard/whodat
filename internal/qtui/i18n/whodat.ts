@@ -353,7 +353,19 @@ Not affiliated with WhatsApp or Meta.</source>
 <context>
     <name>ChatPage</name>
     <message>
+        <source>No results</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Show sidebar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Close</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -366,6 +378,18 @@ Not affiliated with WhatsApp or Meta.</source>
     </message>
     <message>
         <source>Not end-to-end encrypted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Search in chat</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Previous match</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Next match</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -950,6 +974,10 @@ Not affiliated with WhatsApp or Meta.</source>
 <context>
     <name>Sidebar</name>
     <message>
+        <source>Search chats</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Hide sidebar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -975,14 +1003,6 @@ Not affiliated with WhatsApp or Meta.</source>
     </message>
     <message>
         <source>About WhoDat</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Search chats</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

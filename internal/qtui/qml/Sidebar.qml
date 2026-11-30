@@ -44,6 +44,55 @@ Item {
         });
     }
 
+    // ⌕ search — a header icon opens this popup with the filter field;
+    // closing it drops the filter so the list can't stay filtered invisibly.
+    WdPopup {
+        id: searchPop
+        parent: side
+        x: 8
+        y: 58
+        width: side.width - 16
+        padding: 6
+        onOpened: search.forceActiveFocus()
+        onClosed: {
+            filterDebounce.stop();
+            if (search.text !== "") {
+                search.clear();
+                Bridge.cmd("setFilter", {text: ""});
+            }
+        }
+
+        contentItem: TextField {
+            id: search
+            placeholderText: qsTr("Search chats")
+            implicitHeight: 40
+            rightPadding: clearSearch.visible ? clearSearch.width + 8 : Material.textFieldHorizontalPadding
+            onTextChanged: filterDebounce.restart()
+            Keys.onEscapePressed: (e) => { e.accepted = true; searchPop.close(); }
+            Timer {
+                id: filterDebounce
+                interval: 250
+                onTriggered: Bridge.cmd("setFilter", {text: search.text})
+            }
+            WdIconButton {
+                id: clearSearch
+                compact: true
+                visible: search.text !== ""
+                anchors.right: parent.right
+                anchors.rightMargin: 2
+                anchors.verticalCenter: parent.verticalCenter
+                focusPolicy: Qt.NoFocus
+                icon.source: Qt.resolvedUrl("icons/close.svg")
+                icon.color: Theme.onSurfaceVariant
+                onClicked: {
+                    search.clear();
+                    filterDebounce.stop();
+                    Bridge.cmd("setFilter", {text: ""});
+                }
+            }
+        }
+    }
+
     ColumnLayout {
         anchors.fill: parent
         spacing: 0
@@ -52,7 +101,7 @@ Item {
         Rectangle {
             Layout.fillWidth: true
             implicitHeight: 56
-            color: Theme.surfaceContainer
+            color: "transparent"
 
             RowLayout {
                 anchors.fill: parent
@@ -64,7 +113,10 @@ Item {
                 WdIconButton {
                     icon.source: Qt.resolvedUrl("icons/arrow_back.svg")
                     icon.color: Theme.onSurfaceVariant
-                    onClicked: side.collapseRequested()
+                    onClicked: {
+                        searchPop.close();
+                        side.collapseRequested();
+                    }
                     ToolTip.text: qsTr("Hide sidebar")
                     ToolTip.visible: hovered
                     ToolTip.delay: 400
@@ -77,6 +129,16 @@ Item {
                     font.bold: true
                     color: Theme.onSurface
                     Layout.fillWidth: true
+                }
+
+                // ⌕ search chats — opens the popup under the header
+                WdIconButton {
+                    icon.source: Qt.resolvedUrl("icons/search.svg")
+                    icon.color: searchPop.opened ? Theme.primary : Theme.onSurfaceVariant
+                    onClicked: searchPop.open()
+                    ToolTip.text: qsTr("Search chats")
+                    ToolTip.visible: hovered
+                    ToolTip.delay: 400
                 }
 
                 // + new chat/group
@@ -103,42 +165,6 @@ Item {
                         WdMenuItem { text: qsTr("Settings"); onTriggered: side.dialogReq("settings", "", 0) }
                         WdMenuItem { text: qsTr("About WhoDat"); onTriggered: side.dialogReq("about", "", 0) }
                     }
-                }
-            }
-        }
-
-        // ---- search ---------------------------------------------------
-        TextField {
-            id: search
-            placeholderText: qsTr("Search chats")
-            Layout.fillWidth: true
-            Layout.leftMargin: 8
-            Layout.rightMargin: 8
-            Layout.bottomMargin: 6
-            rightPadding: clearSearch.visible ? clearSearch.width + 8 : Material.textFieldHorizontalPadding
-            onTextChanged: filterDebounce.restart()
-            Timer {
-                id: filterDebounce
-                interval: 250
-                onTriggered: Bridge.cmd("setFilter", {text: search.text})
-            }
-            WdIconButton {
-                id: clearSearch
-                visible: search.text !== ""
-                anchors.right: parent.right
-                anchors.rightMargin: 2
-                anchors.verticalCenter: parent.verticalCenter
-                implicitWidth: 34
-                implicitHeight: 34
-                focusPolicy: Qt.NoFocus
-                icon.source: Qt.resolvedUrl("icons/close.svg")
-                icon.color: Theme.onSurfaceVariant
-                icon.width: 20
-                icon.height: 20
-                onClicked: {
-                    search.clear();
-                    filterDebounce.stop();
-                    Bridge.cmd("setFilter", {text: ""});
                 }
             }
         }

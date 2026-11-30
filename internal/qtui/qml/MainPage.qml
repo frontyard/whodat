@@ -58,7 +58,7 @@ Item {
             id: sidebarBox
             implicitWidth: page.sidebarCollapsed ? 0 : Theme.sidebarWidth
             Layout.fillHeight: true
-            color: Theme.surfaceContainerLow
+            color: "transparent"
             clip: true
 
             Behavior on implicitWidth {
@@ -72,13 +72,6 @@ Item {
                 onChatActionReq: (jid, id) => page.chatAction(jid, id)
                 onCollapseRequested: page.toggleSidebar()
             }
-        }
-
-        Rectangle {
-            Layout.preferredWidth: 1
-            Layout.fillHeight: true
-            color: Theme.outlineVariant
-            visible: sidebarBox.width > 0
         }
 
         ChatPage {

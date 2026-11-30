@@ -50,17 +50,14 @@ Dialog {
             onTextChanged: dlg.applyFilter()
             WdIconButton {
                 id: clearSearch
+                compact: true
                 visible: search.text !== ""
                 anchors.right: parent.right
                 anchors.rightMargin: 2
                 anchors.verticalCenter: parent.verticalCenter
-                implicitWidth: 34
-                implicitHeight: 34
                 focusPolicy: Qt.NoFocus
                 icon.source: Qt.resolvedUrl("icons/close.svg")
                 icon.color: Theme.onSurfaceVariant
-                icon.width: 20
-                icon.height: 20
                 onClicked: search.clear()
             }
         }

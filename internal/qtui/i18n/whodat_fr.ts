@@ -354,8 +354,20 @@ Non affiliée à WhatsApp ni à Meta.</translation>
 <context>
     <name>ChatPage</name>
     <message>
+        <source>No results</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Show sidebar</source>
         <translation>Afficher la barre latérale</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Select a chat to start messaging</source>
@@ -368,6 +380,18 @@ Non affiliée à WhatsApp ni à Meta.</translation>
     <message>
         <source>Not end-to-end encrypted</source>
         <translation>Non chiffré de bout en bout</translation>
+    </message>
+    <message>
+        <source>Search in chat</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Previous match</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Next match</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>You can&apos;t send messages to this group</source>
@@ -951,6 +975,10 @@ Non affiliée à WhatsApp ni à Meta.</translation>
 <context>
     <name>Sidebar</name>
     <message>
+        <source>Search chats</source>
+        <translation>Rechercher des discussions</translation>
+    </message>
+    <message>
         <source>Hide sidebar</source>
         <translation>Masquer la barre latérale</translation>
     </message>
@@ -977,14 +1005,6 @@ Non affiliée à WhatsApp ni à Meta.</translation>
     <message>
         <source>About WhoDat</source>
         <translation>À propos de WhoDat</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Search chats</source>
-        <translation>Rechercher des discussions</translation>
     </message>
     <message>
         <source>← Back to chats</source>

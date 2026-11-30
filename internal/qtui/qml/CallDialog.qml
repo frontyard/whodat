@@ -220,8 +220,6 @@ Window {
                 WdRoundButton {
                     icon.source: Qt.resolvedUrl(App.callMuted ? "icons/mic_off.svg" : "icons/mic.svg")
                     icon.color: App.callMuted ? Theme.onErrorContainer : Theme.onSurface
-                    icon.width: 22
-                    icon.height: 22
                     Material.background: App.callMuted ? Theme.errorContainer : Theme.surfaceContainerHigh
                     implicitWidth: 52
                     implicitHeight: 52
@@ -232,8 +230,6 @@ Window {
                 WdRoundButton {
                     icon.source: Qt.resolvedUrl(App.callVideo ? "icons/videocam.svg" : "icons/videocam_off.svg")
                     icon.color: App.callVideo ? Theme.onPrimary : Theme.onSurface
-                    icon.width: 22
-                    icon.height: 22
                     Material.background: App.callVideo ? Theme.primary : Theme.surfaceContainerHigh
                     implicitWidth: 52
                     implicitHeight: 52
@@ -244,8 +240,6 @@ Window {
                 WdRoundButton {
                     icon.source: Qt.resolvedUrl("icons/rotate_left.svg")
                     icon.color: Theme.onSurface
-                    icon.width: 22
-                    icon.height: 22
                     Material.background: Theme.surfaceContainerHigh
                     implicitWidth: 52
                     implicitHeight: 52
@@ -256,8 +250,6 @@ Window {
                 WdRoundButton {
                     icon.source: Qt.resolvedUrl("icons/rotate_right.svg")
                     icon.color: Theme.onSurface
-                    icon.width: 22
-                    icon.height: 22
                     Material.background: Theme.surfaceContainerHigh
                     implicitWidth: 52
                     implicitHeight: 52

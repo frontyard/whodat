@@ -13,6 +13,59 @@ Item {
     signal sidebarToggleRequested()
     property bool sidebarCollapsed: false
 
+    // ---- in-chat search ----------------------------------------------
+    // matchIds come back newest-first (transcript order): +1 steps to an
+    // older match, -1 to a newer one. Jumping reuses jumpTo — it pages
+    // history until the row loads, then positions + flashes it.
+    property bool searchOpen: false
+    property var  matchIds: []
+    property int  matchIdx: -1
+    readonly property string matchLabel:
+        matchIds.length === 0 ? qsTr("No results")
+                              : qsTr("%1 of %2").arg(matchIdx + 1).arg(matchIds.length)
+
+    function toggleSearch() {
+        searchOpen = !searchOpen;
+        if (searchOpen) {
+            msgSearch.forceActiveFocus();
+        } else {
+            msgSearch.clear();
+            matchIds = [];
+            matchIdx = -1;
+            transcript.positionViewAtBeginning();
+        }
+    }
+
+    function stepMatch(delta) {
+        if (matchIds.length === 0) return;
+        matchIdx = (matchIdx + delta + matchIds.length) % matchIds.length;
+        Bridge.cmd("jumpTo", {id: matchIds[matchIdx]});
+    }
+
+    // switching chats drops the strip and its match state
+    property string watchChat: App.chatJID
+    onWatchChatChanged: if (searchOpen) toggleSearch()
+
+    Timer {
+        id: msgSearchDebounce
+        interval: 250
+        onTriggered: {
+            var text = msgSearch.text;
+            if (text === "" || App.chatJID === "") {
+                page.matchIds = [];
+                page.matchIdx = -1;
+                return;
+            }
+            Bridge.cmd("searchInChat", {jid: App.chatJID, text: text}, function(ok, data) {
+                if (msgSearch.text !== text) return;   // stale — user kept typing
+                page.matchIds = (ok && data && data.ids) ? data.ids : [];
+                page.matchIdx = page.matchIds.length > 0 ? 0 : -1;
+                if (page.matchIdx >= 0)
+                    Bridge.cmd("jumpTo", {id: page.matchIds[0]});
+            });
+        }
+    }
+
     // ---- empty state ------------------------------------------------
     Item {
         anchors.fill: parent
@@ -70,11 +123,11 @@ Item {
         visible: App.chatJID !== ""
         spacing: 0
 
-        // ---- header --------------------------------------------------
+        // ---- header — outside the panel, on the window surface ---------
         Rectangle {
             Layout.fillWidth: true
             implicitHeight: 64
-            color: Theme.surfaceContainer
+            color: "transparent"
 
             RowLayout {
                 anchors.fill: parent
@@ -180,6 +233,15 @@ Item {
                 RowLayout {
                     spacing: 0
 
+                    // ⌕ search in chat — toggles the strip under the header
+                    WdIconButton {
+                        icon.source: Qt.resolvedUrl("icons/search.svg")
+                        icon.color: page.searchOpen ? Theme.primary : Theme.onSurfaceVariant
+                        onClicked: page.toggleSearch()
+                        ToolTip.text: qsTr("Search in chat")
+                        ToolTip.visible: hovered
+                        ToolTip.delay: 400
+                    }
                     WdIconButton {
                         icon.source: Qt.resolvedUrl("icons/call.svg")
                         icon.color: Theme.onSurfaceVariant
@@ -214,91 +276,184 @@ Item {
             }
         }
 
-        // ---- transcript -----------------------------------------------
-        ListView {
-            id: transcript
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            model: MessageModel
-            clip: true
-            verticalLayoutDirection: ListView.BottomToTop
-            spacing: 0
-            boundsBehavior: Flickable.StopAtBounds
-
-            // history paging is fetchMore-driven — reaching the visual top
-            // (model end) pages older rows in automatically.
-            // App.chatStyle picks the renderer; swapping delegate reloads
-            // the view, so the change applies live.
-            delegate: App.chatStyle === "flat" ? flatRow : bubbleRow
-
-            Component {
-                id: bubbleRow
-                MessageRow {
-                    onReplyRequested: (id, sender, text) => composer.quote(id, sender, text)
-                    onEditRequested: (id, text) => composer.edit(id, text)
-                    onForwardRequested: (id) => fwdDlg.openForward(App.chatJID, id)
-                    onJumpTo: (id) => page.jumpToMessage(id)
-                    onOpenViewer: (p) => viewer.show(p, msgId)
-                    onPlayVideo: (p) => videoDlg.play(p)
-                }
-            }
-            Component {
-                id: flatRow
-                MessageRowFlat {
-                    onReplyRequested: (id, sender, text) => composer.quote(id, sender, text)
-                    onEditRequested: (id, text) => composer.edit(id, text)
-                    onForwardRequested: (id) => fwdDlg.openForward(App.chatJID, id)
-                    onJumpTo: (id) => page.jumpToMessage(id)
-                    onOpenViewer: (p) => viewer.show(p, msgId)
-                    onPlayVideo: (p) => videoDlg.play(p)
-                }
-            }
-
-            // new-message scroll assist: when the user is near the bottom,
-            // incoming rows snap the view; otherwise we keep position.
-            // BottomToTop quirk: atYEnd is true while index 0 sits at the
-            // visual bottom, and positionViewAtBeginning() is what returns
-            // there (positionViewAtEnd() scrolls to the oldest rows).
-            property bool atBottom: atYEnd
-            onCountChanged: if (atBottom) positionViewAtBeginning()
-
-            ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
-        }
-
-        // ---- typing indicator -------------------------------------------
+        // ---- in-chat search strip ---------------------------------------
         Rectangle {
             Layout.fillWidth: true
-            implicitHeight: visible ? 24 : 0
-            visible: App.chatTyping !== ""
+            implicitHeight: page.searchOpen ? 46 : 0
+            visible: page.searchOpen
             color: "transparent"
             clip: true
-            Label {
-                anchors.left: parent.left
-                anchors.leftMargin: 14
-                anchors.verticalCenter: parent.verticalCenter
-                text: App.chatTyping
-                color: Theme.primary
-                font.pixelSize: 12
+
+            RowLayout {
+                anchors.fill: parent
+                anchors.leftMargin: 10
+                anchors.rightMargin: 6
+                spacing: 4
+
+                TextField {
+                    id: msgSearch
+                    Layout.fillWidth: true
+                    implicitHeight: 36
+                    placeholderText: qsTr("Search in chat")
+                    onTextChanged: msgSearchDebounce.restart()
+                    Keys.onEscapePressed: (e) => { e.accepted = true; page.toggleSearch(); }
+                }
+                Label {
+                    visible: msgSearch.text !== ""
+                    text: page.matchLabel
+                    color: Theme.onSurfaceVariant
+                    font.pixelSize: 12
+                }
+                WdIconButton {
+                    enabled: page.matchIds.length > 0
+                    icon.source: Qt.resolvedUrl("icons/expand_less.svg")
+                    icon.color: Theme.onSurfaceVariant
+                    onClicked: page.stepMatch(1)
+                    ToolTip.text: qsTr("Previous match")
+                    ToolTip.visible: hovered
+                    ToolTip.delay: 400
+                }
+                WdIconButton {
+                    enabled: page.matchIds.length > 0
+                    icon.source: Qt.resolvedUrl("icons/expand_more.svg")
+                    icon.color: Theme.onSurfaceVariant
+                    onClicked: page.stepMatch(-1)
+                    ToolTip.text: qsTr("Next match")
+                    ToolTip.visible: hovered
+                    ToolTip.delay: 400
+                }
+                WdIconButton {
+                    icon.source: Qt.resolvedUrl("icons/close.svg")
+                    icon.color: Theme.onSurfaceVariant
+                    onClicked: page.toggleSearch()
+                    ToolTip.text: qsTr("Close")
+                    ToolTip.visible: hovered
+                    ToolTip.delay: 400
+                }
             }
         }
 
-        // ---- composer --------------------------------------------------
-        Composer {
-            id: composer
-            Layout.fillWidth: true
-            visible: App.chatLeft !== true
-        }
-        // left/deleted group — the composer swaps for a notice strip.
+        // ---- chat panel ------------------------------------------------
+        // Rounded card holding the conversation. Rectangle.clip can't follow
+        // a radius, so the strips touching its edges carry the corner radii
+        // (composer/notice strip at the bottom; the top edge is open
+        // transcript with a padding row from the inner column's topMargin).
         Rectangle {
+            id: chatPanel
             Layout.fillWidth: true
-            implicitHeight: 52
-            visible: App.chatLeft === true
-            color: Theme.surfaceContainer
-            Label {
-                anchors.centerIn: parent
-                text: qsTr("You can't send messages to this group")
-                color: Theme.onSurfaceVariant
-                font.pixelSize: 13
+            Layout.fillHeight: true
+            Layout.leftMargin: 8
+            Layout.rightMargin: 8
+            Layout.bottomMargin: 8
+            Layout.topMargin: 4
+            radius: Theme.radius
+            color: Theme.surfaceContainerLow
+            clip: true
+
+            ColumnLayout {
+                anchors.fill: parent
+                anchors.topMargin: 8
+                spacing: 0
+
+                // ---- transcript -------------------------------------------
+                ListView {
+                    id: transcript
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    model: MessageModel
+                    clip: true
+                    verticalLayoutDirection: ListView.BottomToTop
+                    spacing: 0
+                    boundsBehavior: Flickable.StopAtBounds
+
+                    // history paging is fetchMore-driven — reaching the visual top
+                    // (model end) pages older rows in automatically.
+                    // App.chatStyle picks the renderer; swapping delegate reloads
+                    // the view, so the change applies live.
+                    delegate: App.chatStyle === "flat" ? flatRow : bubbleRow
+
+                    Component {
+                        id: bubbleRow
+                        MessageRow {
+                            onReplyRequested: (id, sender, text) => composer.quote(id, sender, text)
+                            onEditRequested: (id, text) => composer.edit(id, text)
+                            onForwardRequested: (id) => fwdDlg.openForward(App.chatJID, id)
+                            onJumpTo: (id) => page.jumpToMessage(id)
+                            onOpenViewer: (p) => viewer.show(p, msgId)
+                            onPlayVideo: (p) => videoDlg.play(p)
+                        }
+                    }
+                    Component {
+                        id: flatRow
+                        MessageRowFlat {
+                            onReplyRequested: (id, sender, text) => composer.quote(id, sender, text)
+                            onEditRequested: (id, text) => composer.edit(id, text)
+                            onForwardRequested: (id) => fwdDlg.openForward(App.chatJID, id)
+                            onJumpTo: (id) => page.jumpToMessage(id)
+                            onOpenViewer: (p) => viewer.show(p, msgId)
+                            onPlayVideo: (p) => videoDlg.play(p)
+                        }
+                    }
+
+                    // new-message scroll assist: when the user is near the bottom,
+                    // incoming rows snap the view; otherwise we keep position.
+                    // BottomToTop quirk: atYEnd is true while index 0 sits at the
+                    // visual bottom, and positionViewAtBeginning() is what returns
+                    // there (positionViewAtEnd() scrolls to the oldest rows).
+                    property bool atBottom: atYEnd
+                    onCountChanged: if (atBottom) positionViewAtBeginning()
+
+                    ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+                }
+
+                // ---- typing indicator ---------------------------------------
+                Rectangle {
+                    Layout.fillWidth: true
+                    implicitHeight: visible ? 24 : 0
+                    visible: App.chatTyping !== ""
+                    color: "transparent"
+                    clip: true
+                    Label {
+                        anchors.left: parent.left
+                        anchors.leftMargin: 14
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: App.chatTyping
+                        color: Theme.primary
+                        font.pixelSize: 12
+                    }
+                }
+
+                // ---- composer --------------------------------------------------
+                Composer {
+                    id: composer
+                    Layout.fillWidth: true
+                    visible: App.chatLeft !== true
+                }
+                // left/deleted group — the composer swaps for a notice strip.
+                Rectangle {
+                    Layout.fillWidth: true
+                    implicitHeight: 52
+                    visible: App.chatLeft === true
+                    radius: Theme.radius
+                    color: Theme.surfaceContainer
+
+                    // Rounded only on the bottom corners (panel edge) — this fill
+                    // squares the top corners back off.
+                    Rectangle {
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.top: parent.top
+                        height: parent.radius
+                        color: parent.color
+                    }
+
+                    Label {
+                        anchors.centerIn: parent
+                        text: qsTr("You can't send messages to this group")
+                        color: Theme.onSurfaceVariant
+                        font.pixelSize: 13
+                    }
+                }
             }
         }
     }
@@ -310,7 +465,8 @@ Item {
         z: 5
         visible: !transcript.atBottom && transcript.count > 0
         anchors.right: parent.right
-        anchors.rightMargin: 18
+        // transcript sits inside the panel, 8px in from the page edge
+        anchors.rightMargin: 8 + 18
         y: transcript.mapToItem(page, 0, transcript.height).y - height - 14
         implicitWidth: 40
         implicitHeight: 40
