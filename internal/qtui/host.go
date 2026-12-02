@@ -153,6 +153,14 @@ func NewHost(app *core.App) *Host {
 	// text look broken. Missing on other desktops → fontconfig falls back.
 	if f := qt.QGuiApplication_Font(); f != nil {
 		fams := f.Families()
+		// When the platform theme only provides a style family ("Sans
+		// Serif"), Qt resolves the whole families list to its first
+		// CONCRETE family — appending the emoji font would make it the
+		// primary for ALL text (huge advances → spaced-out lettering).
+		// Keep the resolved concrete family first so emoji stay fallback.
+		if resolved := qt.NewQFontInfo(f).Family(); len(fams) == 0 || fams[0] != resolved {
+			fams = append([]string{resolved}, fams...)
+		}
 		fams = append(fams, "Noto Color Emoji")
 		f.SetFamilies(fams)
 		qt.QGuiApplication_SetFont(f)
