@@ -12,6 +12,14 @@ commits, tags vX.Y.Z, and attaches this section to the GitHub release notes.
 
 ## [Unreleased]
 
+### Fixed
+
+- Follow the DMS directory rename (`DankMaterialShell` → `dms`): the
+  palette and session paths resolve `~/.cache/dms` /
+  `~/.local/state/dms` first with a fallback to the legacy names, and
+  the theme watcher covers every existing variant so wallpaper/scheme
+  changes keep re-applying on both old and new installs
+
 ## [0.6.1] - 2026-12-02
 
 ## [0.6.0] - 2026-11-29

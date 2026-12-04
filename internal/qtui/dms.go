@@ -26,22 +26,72 @@ import (
 	"github.com/frontyard/whodat/internal/config"
 )
 
-// dmsColorsPath is DMS's resolved palette dump (per-mode M3 roles).
-func dmsColorsPath() string {
+// dmsDirNames are the names DMS has used for its XDG dirs, newest first —
+// the project renamed DankMaterialShell/ to dms/.
+var dmsDirNames = []string{"dms", "DankMaterialShell"}
+
+func dmsCacheBase() string {
 	if x := os.Getenv("XDG_CACHE_HOME"); x != "" {
-		return filepath.Join(x, "DankMaterialShell", "dms-colors.json")
+		return x
 	}
 	h, _ := os.UserHomeDir()
-	return filepath.Join(h, ".cache", "DankMaterialShell", "dms-colors.json")
+	return filepath.Join(h, ".cache")
+}
+
+func dmsStateBase() string {
+	if x := os.Getenv("XDG_STATE_HOME"); x != "" {
+		return x
+	}
+	h, _ := os.UserHomeDir()
+	return filepath.Join(h, ".local", "state")
+}
+
+// dmsFile resolves name inside DMS's dir under base — the current "dms"
+// name first, legacy "DankMaterialShell" for older installs, "dms" again
+// when neither exists yet.
+func dmsFile(base, name string) string {
+	for _, d := range dmsDirNames {
+		if _, err := os.Stat(filepath.Join(base, d)); err == nil {
+			return filepath.Join(base, d, name)
+		}
+	}
+	return filepath.Join(base, dmsDirNames[0], name)
+}
+
+// dmsColorsPath is DMS's resolved palette dump (per-mode M3 roles).
+func dmsColorsPath() string {
+	return dmsFile(dmsCacheBase(), "dms-colors.json")
 }
 
 // dmsSessionPath holds the live wallpaper/mode DMS wrote.
 func dmsSessionPath() string {
-	if x := os.Getenv("XDG_STATE_HOME"); x != "" {
-		return filepath.Join(x, "DankMaterialShell", "session.json")
+	return dmsFile(dmsStateBase(), "session.json")
+}
+
+// dmsWatchDirs returns every existing DMS dir under both XDG bases — the
+// palette/session files may be created under either name after startup.
+// Names that symlink to each other are reported once.
+func dmsWatchDirs() []string {
+	seen := map[string]bool{}
+	var dirs []string
+	for _, base := range []string{dmsCacheBase(), dmsStateBase()} {
+		for _, name := range dmsDirNames {
+			p := filepath.Join(base, name)
+			if _, err := os.Stat(p); err != nil {
+				continue
+			}
+			r, err := filepath.EvalSymlinks(p)
+			if err != nil {
+				r = p
+			}
+			if seen[r] {
+				continue
+			}
+			seen[r] = true
+			dirs = append(dirs, p)
+		}
 	}
-	h, _ := os.UserHomeDir()
-	return filepath.Join(h, ".local", "state", "DankMaterialShell", "session.json")
+	return dirs
 }
 
 // dmsPalette is the subset of dms-colors.json we consume.
@@ -228,11 +278,8 @@ func (h *Host) watchDesktopTheme() {
 		log.Printf("qtui: theme watcher: %v", err)
 		return
 	}
-	for _, f := range []string{dmsColorsPath(), dmsSessionPath()} {
-		dir := filepath.Dir(f)
-		if _, err := os.Stat(dir); err == nil {
-			_ = w.Add(dir)
-		}
+	for _, dir := range dmsWatchDirs() {
+		_ = w.Add(dir)
 	}
 	go func() {
 		defer w.Close()

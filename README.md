@@ -202,7 +202,7 @@ extracted to `~/.cache/whodat/qml/` on start (override with
 `WHODAT_QML_DIR` for development).
 
 When DankMaterialShell is installed, WhoDat reads its resolved
-Material-You palette (`~/.cache/DankMaterialShell/dms-colors.json`) and
+Material-You palette (`~/.cache/dms/dms-colors.json`) and
 re-themes live on wallpaper/scheme changes; elsewhere it follows
 system/light/dark with the Qt palette + built-in fallbacks. A tiny
 `~/.local/state/whodat/status.json` exposes unread/focused-chat state
