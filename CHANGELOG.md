@@ -5,15 +5,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 releases are `vX.Y.Z` git tags.
 
 <!--
-Cutting a release: run the Release workflow with version X.Y.Z. It renames
-[Unreleased] to [X.Y.Z] - <date>, opens a fresh [Unreleased] on top,
-commits, tags vX.Y.Z, and attaches this section to the GitHub release notes.
+Cutting a release: run the Release workflow and choose the patch/minor/major
+bump, or enter an exact version override. It calculates vX.Y.Z from the
+highest existing semver tag, renames [Unreleased] to [X.Y.Z] - <date>, opens
+a fresh [Unreleased] on top, commits, tags vX.Y.Z, and attaches this section
+to the GitHub release notes.
 -->
 
 ## [Unreleased]
 
 ### Added
 
+- The Release workflow can calculate the next version itself — choose a
+  patch/minor/major bump or enter an exact version override
 - Image previews can be zoomed — mouse wheel or pinch zooms around the
   pointer, dragging pans, double-click toggles 2×/fit, and the viewer
   has zoom controls plus +/- and 0 keyboard shortcuts
