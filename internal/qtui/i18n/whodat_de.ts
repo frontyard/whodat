@@ -539,6 +539,18 @@ Keine Verbindung zu WhatsApp oder Meta.</translation>
 <context>
     <name>MediaViewer</name>
     <message>
+        <source>Zoom out</source>
+        <translation>Verkleinern</translation>
+    </message>
+    <message>
+        <source>Zoom in</source>
+        <translation>Vergrößern</translation>
+    </message>
+    <message>
+        <source>Reset zoom</source>
+        <translation>Zoom zurücksetzen</translation>
+    </message>
+    <message>
         <source>Saved to %1</source>
         <translation>Gespeichert in %1</translation>
     </message>

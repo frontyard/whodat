@@ -12,6 +12,12 @@ commits, tags vX.Y.Z, and attaches this section to the GitHub release notes.
 
 ## [Unreleased]
 
+### Added
+
+- Image previews can be zoomed — mouse wheel or pinch zooms around the
+  pointer, dragging pans, double-click toggles 2×/fit, and the viewer
+  has zoom controls plus +/- and 0 keyboard shortcuts
+
 ### Fixed
 
 - Follow the DMS directory rename (`DankMaterialShell` → `dms`): the
@@ -21,6 +27,33 @@ commits, tags vX.Y.Z, and attaches this section to the GitHub release notes.
   changes keep re-applying on both old and new installs
 
 ## [0.6.1] - 2026-12-02
+
+### Added
+
+- In-chat message search — the search strip filters the current
+  conversation as you type, reports "n of m" matches, and the
+  previous/next buttons jump through matching messages, paging history
+  until the row loads
+- Reactions are no longer limited to the quick strip — its plus action
+  opens the full searchable emoji picker, positioned inside the
+  transcript view
+
+### Changed
+
+- Header icon buttons are flat glyphs; the `secondaryContainer` tonal
+  disc is reserved for the close buttons, matching the standard header
+  button style
+- The application ID moved from `io.github.frontyard.whodat` to
+  `co.frontyard.whodat` (desktop file, AppStream id, `StartupWMClass`,
+  icon name); launcher pins and compositor window rules matching the
+  old id need re-pinning/updating
+
+### Fixed
+
+- Text no longer uses the emoji font as its primary family when the
+  platform theme only reports a style family — Qt's resolved concrete
+  font stays primary and Noto Color Emoji remains just the emoji
+  fallback
 
 ## [0.6.0] - 2026-11-29
 
@@ -36,16 +69,9 @@ commits, tags vX.Y.Z, and attaches this section to the GitHub release notes.
   header row, and floating in the empty state so a chat doesn't have to
   be open; it honors the close-to-tray preference like the window
   manager button
-- Header icon buttons are flat glyphs; the `secondaryContainer` tonal
-  disc is reserved for the close buttons, matching the standard header
-  button style
-
-### Changed
-
-- The application ID moved from `io.github.frontyard.whodat` to
-  `co.frontyard.whodat` (desktop file, AppStream id, `StartupWMClass`,
-  icon name); launcher pins and compositor window rules matching the
-  old id need re-pinning/updating
+- Header icon buttons get a tonal disc background (the
+  `secondaryContainer` tone) so they read as buttons at rest instead of
+  floating glyphs
 
 ### Fixed
 

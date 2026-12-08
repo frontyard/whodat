@@ -538,6 +538,18 @@ Not affiliated with WhatsApp or Meta.</source>
 <context>
     <name>MediaViewer</name>
     <message>
+        <source>Zoom out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Zoom in</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reset zoom</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Saved to %1</source>
         <translation type="unfinished"></translation>
     </message>

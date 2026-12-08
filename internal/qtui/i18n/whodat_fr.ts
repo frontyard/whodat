@@ -539,6 +539,18 @@ Non affiliée à WhatsApp ni à Meta.</translation>
 <context>
     <name>MediaViewer</name>
     <message>
+        <source>Zoom out</source>
+        <translation>Zoom arrière</translation>
+    </message>
+    <message>
+        <source>Zoom in</source>
+        <translation>Zoom avant</translation>
+    </message>
+    <message>
+        <source>Reset zoom</source>
+        <translation>Réinitialiser le zoom</translation>
+    </message>
+    <message>
         <source>Saved to %1</source>
         <translation>Enregistré dans %1</translation>
     </message>
