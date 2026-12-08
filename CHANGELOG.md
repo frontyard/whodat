@@ -14,6 +14,8 @@ to the GitHub release notes.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-08
+
 ### Added
 
 - The Release workflow can calculate the next version itself — choose a
