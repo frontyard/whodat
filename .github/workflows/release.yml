@@ -125,13 +125,16 @@ jobs:
             V="${{ inputs.version }}"
             BUMP="${{ inputs.bump }}"
             if [ -z "$V" ] && [ "$BUMP" != "dev" ]; then
-              latest=$(git tag -l | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sed 's/^v//' | sort -V | tail -n 1)
+              latest=$(git tag -l | grep -E '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$' | sed 's/^v//' | sort -V | tail -n 1)
               latest=${latest:-0.0.0}
-              IFS=. read -r major minor patch <<< "$latest"
+              major=${latest%%.*}
+              rest=${latest#*.}
+              minor=${rest%%.*}
+              patch=${rest#*.}
               case "$BUMP" in
-                major) major=$((10#$major + 1)); minor=0; patch=0 ;;
-                minor) minor=$((10#$minor + 1)); patch=0 ;;
-                patch) patch=$((10#$patch + 1)) ;;
+                major) major=$((major + 1)); minor=0; patch=0 ;;
+                minor) minor=$((minor + 1)); patch=0 ;;
+                patch) patch=$((patch + 1)) ;;
                 *) echo "invalid bump: $BUMP" >&2; exit 1 ;;
               esac
               V="$major.$minor.$patch"
@@ -147,7 +150,7 @@ jobs:
             echo "tag=dev" >> "$GITHUB_OUTPUT"
             echo "num=dev" >> "$GITHUB_OUTPUT"
           else
-            echo "${V#v}" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "invalid version: $V" >&2; exit 1; }
+            echo "${V#v}" | grep -qE '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$' || { echo "invalid version: $V" >&2; exit 1; }
             echo "tag=v${V#v}" >> "$GITHUB_OUTPUT"
             echo "num=${V#v}" >> "$GITHUB_OUTPUT"
           fi
